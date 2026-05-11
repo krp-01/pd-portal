@@ -1,0 +1,39 @@
+TEST INTERN DIICOT - SITE WEB
+
+Acesta este un test pentru membri PD care vor să intre în DIICOT.
+Nu este pentru civili și nu conține regulamentul serverului.
+
+Fișiere:
+- index.html = pagina candidatului
+- evaluator.html = pagina evaluatorului
+- style.css
+- common.js
+- candidate.js
+- evaluator.js
+
+Ce a fost modificat:
+- În pagina candidatului au fost scoase cele două câmpuri cerute din filtrul intern.
+- Titlul secțiunii 2 a fost simplificat la „2. Test DIICOT”.
+- Titlul secțiunii 3 a fost simplificat la „3. Grilă”.
+- Au fost adăugate 4 întrebări manuale grele în secțiunea „3. Grilă”.
+- Evaluatorul are scor final sus, actualizat automat.
+- Evaluatorul are punctaj maxim și barem pentru fiecare cerință.
+- Punctajul este editabil manual de evaluator pentru fiecare cerință.
+- Totalul evaluatorului este calculat din 100 de puncte.
+
+Cum îl pui pe GitHub Pages:
+1. Descarcă ZIP-ul.
+2. Dă Extract / Extrage tot.
+3. În repository-ul nou sau existent, urcă fișierele:
+   index.html, evaluator.html, style.css, common.js, candidate.js, evaluator.js, INSTRUCTIUNI.txt
+4. Commit changes.
+5. Activează GitHub Pages din Settings -> Pages -> Deploy from branch -> main -> root.
+
+Link candidat:
+https://user.github.io/nume-repo/
+
+Finalizare candidat:
+Candidatul apasă „Finalizează testul”, iar testul apare automat în portalul evaluator la Teste în așteptare.
+
+Candidatul nu primește link către evaluator; testul se trimite automat în portal.
+Printarea/PDF/Word sunt blocate basic, dar nu există protecție 100% fără backend și login.

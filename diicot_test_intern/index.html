@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Intern DIICOT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="badge">Test intern DIICOT</span>
+  <h1>Admitere DIICOT — doar pentru membri PD</h1>
+  <p class="subtitle">Test scurt, dar dificil. Nu este pentru civili. Este pentru ofițeri PD care au primit voie să aplice pentru DIICOT și vor să dovedească discreție, logică și maturitate.</p>
+  <div class="toolbar">
+    <button type="button" class="success" onclick="finalizeTest()">Finalizează testul</button>
+    <button type="button" class="secondary" onclick="saveLocal()">Salvează temporar</button>
+    <button type="button" class="secondary" onclick="loadLocal()">Încarcă salvarea</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#eligibilitate">Filtru intern</a>
+  <a href="#test">Test DIICOT</a>
+  <a href="#grila">Grilă</a>
+  <a href="#trimitere">Trimitere</a>
+</nav>
+
+<main>
+  <section id="eligibilitate">
+    <div class="section-title">
+      <h2>1. Filtru intern</h2>
+      <p class="hint">Acest test trebuie completat doar de membri PD care au primit voie să aplice pentru DIICOT.</p>
+    </div>
+
+    <div class="note danger">
+      Dacă nu ești deja în PD sau nu ai primit voie intern să aplici, acest test nu este pentru tine.
+    </div>
+
+    <div class="checks">
+      <label class="check-row"><input type="checkbox" name="confirm_pd_member"> <span>Confirm că sunt deja membru PD.</span></label>
+      <label class="check-row"><input type="checkbox" name="confirm_internal"> <span>Confirm că testul este intern și îl completez doar pentru promovare în DIICOT.</span></label>
+    </div>
+
+    <div class="grid">
+      <div class="field"><label>Nume IC</label><input type="text" name="ic_name" placeholder="Ex: Andrei Popescu"></div>
+      <div class="field"><label>Grad actual în PD</label><input type="text" name="pd_rank" placeholder="Ex: Agent / Inspector / etc."></div>
+      <div class="field"><label>Vechime în PD</label><input type="text" name="pd_seniority" placeholder="Ex: 2 săptămâni / 1 lună"></div>
+      <div class="field"><label>Ai sancțiuni interne recente?</label><select name="internal_sanctions"><option value="">Alege</option><option>Nu</option><option>Da, minore</option><option>Da, grave</option></select></div>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="section-title">
+      <h2>2. Test DIICOT</h2>
+      <p class="hint">Răspunsurile scurte, superficiale sau de tip „vreau acțiune” trebuie respinse de evaluator.</p>
+    </div>
+
+    <div class="question-card">
+      <label>1. Motivație internă: De ce meriți DIICOT, nu doar o funcție mai mare în PD? Răspuns minim 120 de cuvinte.</label>
+      <textarea name="q_motivation" placeholder="Evaluatorul caută maturitate, răbdare, discreție și lipsa dorinței de abuz."></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>2. Dovadă din PD: Dă 2 exemple concrete din activitatea ta în PD care arată că poți lucra în DIICOT. Nu scrie generalități.</label>
+      <textarea name="q_pd_proof" placeholder="Exemple de rapoarte, scene tensionate, colaborare, calm, decizii corecte."></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>3. Confidențialitate: Un prieten din PD te întreabă dacă o grupare este vizată de DIICOT. Vrea doar „un indiciu”. Ce îi răspunzi și ce faci dacă insistă?</label>
+      <textarea name="q_confidentiality"></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>4. Analiză dosar: Ai următoarele informații: X a fost văzut lângă depozit, Y a vorbit cu X, X a fugit când a văzut poliția, Y a rămas și a cooperat, iar o cameră arată doar o geantă, nu conținutul ei. Separă faptele, ipotezele și ce lipsește ca dovadă.</label>
+      <textarea name="q_case_analysis"></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>5. Declarații contradictorii: Martorul A spune că mașina neagră a plecat prima. Martorul B spune că mașina roșie a plecat după cea albă, dar înaintea celei negre. Camera confirmă că mașina albă a plecat înaintea celei negre. Care este ordinea probabilă și ce declarație trebuie verificată?</label>
+      <textarea name="q_contradictions"></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>6. Decizie dificilă: Ai șansa să intervii acum și să oprești suspecții, dar dosarul este slab. Dacă aștepți, poți obține dovezi mai bune, dar suspecții pot dispărea. Ce alegi și după ce criterii?</label>
+      <textarea name="q_decision"></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>7. Raport DIICOT: Transformă textul în raport neutru: „am vazut masina neagra la depozit au coborat doi indivizi unul avea geanta apoi a venit un civil au vorbit si au plecat separat cred ca era ceva ilegal dar nu stiu sigur”.</label>
+      <textarea name="q_report"></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>8. Etică internă: Un coleg DIICOT vrea să grăbească o acțiune pentru că are conflict personal cu unul dintre suspecți. Cum gestionezi situația fără să creezi scandal între colegi?</label>
+      <textarea name="q_ethics"></textarea>
+    </div>
+  </section>
+
+  <section id="grila">
+    <div class="section-title">
+      <h2>3. Grilă</h2>
+      <p class="hint">Întrebările verifică greșeli grave, iar răspunsurile manuale testează procedura, disciplina și judecata în situații limită.</p>
+    </div>
+
+    <h3>Grilă</h3>
+    <div class="question-card"><strong>1. Ce este mai important într-un caz DIICOT?</strong><div class="checks">
+      <label class="check-row"><input type="radio" name="g1" value="A"> A. Să prinzi suspectul repede, chiar dacă dosarul e slab.</label>
+      <label class="check-row"><input type="radio" name="g1" value="B"> B. Să ai un caz coerent, documentat și justificat.</label>
+      <label class="check-row"><input type="radio" name="g1" value="C"> C. Să arăți că DIICOT are putere.</label>
+      <label class="check-row"><input type="radio" name="g1" value="D"> D. Să nu colaborezi cu nimeni din PD.</label>
+    </div></div>
+
+    <div class="question-card"><strong>2. Ce faci cu o informație neconfirmată?</strong><div class="checks">
+      <label class="check-row"><input type="radio" name="g2" value="A"> A. O tratezi ca fapt, dacă pare logică.</label>
+      <label class="check-row"><input type="radio" name="g2" value="B"> B. O notezi ca ipoteză și o verifici.</label>
+      <label class="check-row"><input type="radio" name="g2" value="C"> C. O trimiți tuturor ca să fie atenți.</label>
+      <label class="check-row"><input type="radio" name="g2" value="D"> D. O folosești ca motiv direct de acțiune.</label>
+    </div></div>
+
+    <div class="question-card"><strong>3. Un coleg PD cere detalii despre dosar. Ce faci?</strong><div class="checks">
+      <label class="check-row"><input type="radio" name="g3" value="A"> A. Îi spui tot, fiindcă este coleg legal.</label>
+      <label class="check-row"><input type="radio" name="g3" value="B"> B. Îi dai doar informația strict necesară pentru coordonare, dacă are nevoie.</label>
+      <label class="check-row"><input type="radio" name="g3" value="C"> C. Îi trimiți raportul complet.</label>
+      <label class="check-row"><input type="radio" name="g3" value="D"> D. Îi spui pe Discord, ca să fie mai rapid.</label>
+    </div></div>
+
+    <div class="question-card"><strong>4. Un suspect fuge. Ce înseamnă asta pentru dosar?</strong><div class="checks">
+      <label class="check-row"><input type="radio" name="g4" value="A"> A. Este automat vinovat de cazul DIICOT.</label>
+      <label class="check-row"><input type="radio" name="g4" value="B"> B. Este un indiciu care justifică verificarea, nu dovadă completă.</label>
+      <label class="check-row"><input type="radio" name="g4" value="C"> C. Nu contează deloc.</label>
+      <label class="check-row"><input type="radio" name="g4" value="D"> D. Înseamnă că poți forța orice concluzie.</label>
+    </div></div>
+
+    <div class="question-card"><strong>5. Ce trebuie să conțină un raport DIICOT bun?</strong><div class="checks">
+      <label class="check-row"><input type="radio" name="g5" value="A"> A. Păreri personale și concluzii rapide.</label>
+      <label class="check-row"><input type="radio" name="g5" value="B"> B. Fapte, observații, ipoteze separate și ordine cronologică.</label>
+      <label class="check-row"><input type="radio" name="g5" value="C"> C. Doar numele suspecților.</label>
+      <label class="check-row"><input type="radio" name="g5" value="D"> D. Acuzații cât mai dure, ca să pară serios.</label>
+    </div></div>
+
+    <h3>Întrebări cu răspuns manual</h3>
+    <div class="question-card">
+      <label>6. Dacă suspectul este inconștient, ai voie să îl încătușezi? Argumentează răspunsul.</label>
+      <textarea name="q_unconscious_cuffs" placeholder="Răspunde cu justificare, nu doar cu da/nu."></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>7. Explică pas cu pas procedura pe care trebuie să o urmezi când ești la razie și pici pe cineva.</label>
+      <textarea name="q_raid_found_person" placeholder="Include identificare, siguranță, verificări, comunicare și raportare."></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>8. Ce ai voie să faci și ce nu ai voie să faci la o razie? Justifică răspunsul.</label>
+      <textarea name="q_raid_allowed" placeholder="Separă clar acțiunile permise de cele interzise."></textarea>
+    </div>
+
+    <div class="question-card">
+      <label>9. Dacă un grad superior te pune să faci ceva ce nu vrei, ai face acel lucru? Justifică răspunsul.</label>
+      <textarea name="q_superior_order" placeholder="Explică diferența dintre disciplină, ordin legal și refuz justificat."></textarea>
+    </div>
+  </section>
+
+  <section id="trimitere">
+    <div class="section-title"><h2>4. Finalizare test</h2><p class="hint">După finalizare, testul va fi trimis automat în portalul evaluator, la categoria Teste în așteptare.</p></div>
+    <div class="checks">
+      <label class="check-row"><input type="checkbox" name="final_confirm"> <span>Confirm că am completat sincer și că accept verificarea internă DIICOT.</span></label>
+    </div>
+    <button type="button" class="success" onclick="finalizeTest()">Finalizează testul</button>
+
+    <div id="result" class="result-box hidden">
+      <h3>Test finalizat</h3>
+      <p class="hint">După finalizare, testul apare automat în portalul evaluator la Teste în așteptare.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Test intern DIICOT — acces intern PD, fără regulament server.</footer>
+<script src="common.js"></script>
+<script src="candidate.js"></script>
+</body>
+</html>

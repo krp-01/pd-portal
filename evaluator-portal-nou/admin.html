@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Cereri - Portal Evaluator</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+  <div class="wrap" id="adminGate">
+    <section class="hero">
+      <p class="eyebrow">Acces admin</p>
+      <h1>Autentificare admin</h1>
+      <p>Doar adminul poate intra în pagina de confirmare / respingere a cererilor.</p>
+    </section>
+
+    <section class="card">
+      <h2>Intră ca admin</h2>
+      <label for="adminEmailInput">Email admin</label>
+      <input id="adminEmailInput" type="email" placeholder="exemplu@gmail.com" autocomplete="email" />
+
+      <label for="adminCodeInput">Cod acces admin</label>
+      <input id="adminCodeInput" type="password" placeholder="Introdu codul de admin" autocomplete="current-password" />
+
+      <div class="actions">
+        <button id="adminLoginBtn">Intră în Admin cereri</button>
+        <a class="btn secondary" href="index.html">Înapoi</a>
+      </div>
+      <div id="adminLoginStatus" class="note hidden"></div>
+    </section>
+  </div>
+
+  <div class="wrap hidden" id="adminApp">
+    <div class="topbar">
+      <a href="admin.html">Admin Cereri</a>
+      <div class="actions">
+        <a class="btn secondary" href="dashboard.html">Dashboard</a>
+        <button class="danger" id="adminLogoutBtn">Ieși din admin</button>
+      </div>
+    </div>
+    <section class="hero">
+      <p class="eyebrow">Inbox cereri</p>
+      <h1>Cereri primite pentru exemplu@gmail.com</h1>
+      <p>Aici apar cererile trimise de evaluatori. Confirmarea generează un link de acces către dashboard.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cereri în așteptare / procesate</h2>
+      <div class="actions">
+        <button class="secondary" id="clearRejectedBtn">Șterge respinse</button>
+        <button class="danger" id="clearAllBtn">Reset cereri</button>
+      </div>
+      <div id="requestsList" class="list"></div>
+    </section>
+  </div>
+
+  <script src="assets/portal.js"></script>
+  <script>
+    const gate = document.getElementById('adminGate');
+    const app = document.getElementById('adminApp');
+    const list = document.getElementById('requestsList');
+    const loginStatus = document.getElementById('adminLoginStatus');
+    const adminEmailInput = document.getElementById('adminEmailInput');
+    const adminCodeInput = document.getElementById('adminCodeInput');
+
+    function dashboardLink(token){
+      const base = location.href.replace(/admin\.html.*$/, 'dashboard.html');
+      return `${base}?token=${encodeURIComponent(token)}`;
+    }
+    function showGate(){
+      gate.classList.remove('hidden');
+      app.classList.add('hidden');
+    }
+    function showApp(){
+      gate.classList.add('hidden');
+      app.classList.remove('hidden');
+      render();
+    }
+    function render(){
+      const requests = readStore(REQUESTS_KEY);
+      const tokens = readStore(TOKENS_KEY);
+      if(!requests.length){
+        list.innerHTML = '<div class="note">Nu există cereri încă.</div>';
+        return;
+      }
+      list.innerHTML = requests.map(r => {
+        const token = tokens.find(t => t.requestId === r.id);
+        const link = token ? dashboardLink(token.token) : '';
+        const badgeClass = r.status === 'approved' ? 'done' : r.status === 'rejected' ? 'reject' : 'waiting';
+        const label = r.status === 'approved' ? 'Confirmată' : r.status === 'rejected' ? 'Respinsă' : 'În așteptare';
+        return `<article class="item">
+          <div class="item-head">
+            <div>
+              <span class="badge ${badgeClass}">${label}</span>
+              <h3>${escapeHtml(r.email)}</h3>
+              <p>Trimisă la: ${fmtDate(r.createdAt)}</p>
+            </div>
+            <div class="actions">
+              ${r.status === 'pending' ? `<button class="success" data-confirm="${r.id}">Confirmă</button><button class="danger" data-reject="${r.id}">Respinge</button>` : ''}
+            </div>
+          </div>
+          ${link ? `<div class="note success"><b>Link acces:</b><br><a href="${link}">${link}</a></div>` : ''}
+        </article>`;
+      }).join('');
+      document.querySelectorAll('[data-confirm]').forEach(btn => btn.addEventListener('click', () => confirmReq(btn.dataset.confirm)));
+      document.querySelectorAll('[data-reject]').forEach(btn => btn.addEventListener('click', () => rejectReq(btn.dataset.reject)));
+    }
+    function confirmReq(id){
+      const requests = readStore(REQUESTS_KEY).map(r => r.id === id ? {...r, status:'approved', answeredAt:new Date().toISOString()} : r);
+      writeStore(REQUESTS_KEY, requests);
+      const tokens = readStore(TOKENS_KEY);
+      if(!tokens.some(t => t.requestId === id)){
+        const req = requests.find(r => r.id === id);
+        tokens.unshift({requestId:id, email:req?.email || '', token:uid('access'), status:'approved', createdAt:new Date().toISOString()});
+        writeStore(TOKENS_KEY, tokens);
+      }
+      render();
+    }
+    function rejectReq(id){
+      const requests = readStore(REQUESTS_KEY).map(r => r.id === id ? {...r, status:'rejected', answeredAt:new Date().toISOString()} : r);
+      writeStore(REQUESTS_KEY, requests);
+      render();
+    }
+
+    document.getElementById('adminLoginBtn').addEventListener('click', () => {
+      if(validateAdmin(adminEmailInput.value, adminCodeInput.value)){
+        setAdminAuthorized();
+        loginStatus.className = 'note success';
+        loginStatus.textContent = 'Acces admin confirmat.';
+        showApp();
+      } else {
+        loginStatus.className = 'note danger';
+        loginStatus.textContent = 'Emailul sau codul de admin este greșit.';
+        loginStatus.classList.remove('hidden');
+      }
+    });
+    adminCodeInput.addEventListener('keydown', e => {
+      if(e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+    });
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      clearAdminAuthorized();
+      adminEmailInput.value = '';
+      adminCodeInput.value = '';
+      showGate();
+    });
+    document.getElementById('clearRejectedBtn').addEventListener('click', () => {
+      writeStore(REQUESTS_KEY, readStore(REQUESTS_KEY).filter(r => r.status !== 'rejected'));
+      render();
+    });
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if(confirm('Sigur vrei să ștergi toate cererile și tokenurile?')){
+        localStorage.removeItem(REQUESTS_KEY); localStorage.removeItem(TOKENS_KEY); render();
+      }
+    });
+
+    if(isAdminAuthorized()) showApp(); else showGate();
+  </script>
+</body>
+</html>

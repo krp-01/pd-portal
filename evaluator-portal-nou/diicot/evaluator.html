@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluator DIICOT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="badge">Evaluator DIICOT</span>
+  <h1>Verificare test intern DIICOT</h1>
+  <p class="subtitle">Pagina este pentru evaluatori. Candidatul trimite linkul generat după completare, iar punctajul total se actualizează automat.</p>
+  <div class="toolbar">
+    <button type="button" onclick="loadFromHash()">Reîncarcă din link</button>
+    <button type="button" class="secondary" onclick="toggleRaw()">Arată / ascunde date brute</button>
+    <button type="button" class="success" onclick="saveEvaluation()">Salvează evaluarea local</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#import">Import</a>
+  <a href="#eligibilitate">Filtru intern</a>
+  <a href="#test">Test DIICOT</a>
+  <a href="#grila">Grilă</a>
+  <a href="#trimitere">Trimitere</a>
+  <a href="#decizie">Decizie</a>
+</nav>
+
+<main>
+  <div class="total-panel top-total">
+    <div>
+      <div>Scor final evaluator</div>
+      <span class="small">Se actualizează automat după punctajele introduse.</span>
+    </div>
+    <div><strong id="totalScore">0</strong> <span class="small">/ 100 puncte</span></div>
+  </div>
+
+  <section id="import">
+    <div class="section-title"><h2>Import test</h2><p class="hint">Dacă linkul nu se încarcă automat, lipește codul/linkul aici.</p></div>
+    <textarea id="manualPayload" class="copy-area" placeholder="Lipește aici linkul sau codul după #r=..."></textarea>
+    <div class="toolbar"><button type="button" onclick="loadManual()">Importă manual</button></div>
+    <div id="loadStatus" class="note">Nu a fost încă încărcat niciun test.</div>
+    <pre id="rawBox" class="result-box hidden"></pre>
+  </section>
+
+  <section id="eligibilitate">
+    <div class="section-title"><h2>1. Filtru intern</h2><p class="hint">Datele și confirmările candidatului, în aceeași ordine ca în test.</p></div>
+    <div id="filterBox" class="result-box">Nu există date încărcate.</div>
+  </section>
+
+  <section id="test">
+    <div class="section-title"><h2>2. Test DIICOT</h2><p class="hint">Fiecare întrebare are punctaj maxim, barem și câmp de punctaj editabil.</p></div>
+    <div id="testBox">Nu există date încărcate.</div>
+  </section>
+
+  <section id="grila">
+    <div class="section-title"><h2>3. Grilă</h2><p class="hint">Grila se verifică automat, dar punctajul poate fi modificat manual de evaluator. Întrebările manuale au barem separat.</p></div>
+    <div id="gridBox">Nu există date încărcate.</div>
+  </section>
+
+  <section id="trimitere">
+    <div class="section-title"><h2>4. Trimitere către evaluator</h2><p class="hint">Confirmarea finală a candidatului.</p></div>
+    <div id="submitBox" class="result-box">Nu există date încărcate.</div>
+  </section>
+
+  <section id="decizie">
+    <div class="section-title"><h2>Decizie evaluator</h2><p class="hint">Total recomandat: 100 puncte.</p></div>
+
+    <table>
+      <thead><tr><th>Interval punctaj</th><th>Decizie recomandată</th></tr></thead>
+      <tbody>
+        <tr><td>90–100</td><td>Acceptat DIICOT</td></tr>
+        <tr><td>80–89</td><td>Acceptat condiționat, perioadă de probă</td></tr>
+        <tr><td>65–79</td><td>Respins temporar, reevaluare după training</td></tr>
+        <tr><td>Sub 65</td><td>Respins</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Motive de respingere directă</h3>
+    <div class="checks">
+      <label class="check-row"><input type="checkbox"> Nu este membru PD sau nu are voie intern să aplice.</label>
+      <label class="check-row"><input type="checkbox"> Vrea DIICOT pentru statut, acțiune, influență sau acces la informații.</label>
+      <label class="check-row"><input type="checkbox"> Nu poate păstra confidențialitatea.</label>
+      <label class="check-row"><input type="checkbox"> Favorizează prieteni sau colegi.</label>
+      <label class="check-row"><input type="checkbox"> Confundă suspiciunea cu dovada.</label>
+      <label class="check-row"><input type="checkbox"> Forțează concluzii fără probe.</label>
+      <label class="check-row"><input type="checkbox"> Nu poate scrie raport neutru și clar.</label>
+      <label class="check-row"><input type="checkbox"> Acceptă ordine abuzive fără să le verifice sau refuză orice ordin fără justificare.</label>
+    </div>
+
+    <div class="field"><label>Decizie evaluator</label><select id="decisionSelect"><option value="">Alege</option><option>Acceptat DIICOT</option><option>Acceptat condiționat</option><option>Respins temporar</option><option>Respins</option></select></div>
+    <div class="field"><label>Observații finale</label><textarea id="finalNotes"></textarea></div>
+  </section>
+</main>
+
+<footer>Panou evaluator DIICOT — acces intern.</footer>
+<script src="common.js"></script>
+<script src="evaluator.js"></script>
+<script src="../assets/evaluator-tools.js"></script>
+</body>
+</html>

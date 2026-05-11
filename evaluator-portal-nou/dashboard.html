@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Evaluator - Teste</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="topbar">
+      <a href="dashboard.html">Dashboard Evaluator</a>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow">Teste evaluator</p>
+      <h1>Teste corectate și teste în așteptare</h1>
+      <p>Testele finalizate de candidați apar automat la <b>Teste în așteptare</b>. După corectare, apeși <b>Corectare finalizată</b>, iar testul se mută la <b>Teste Corectate</b>.</p>
+    </section>
+
+    <section class="grid">
+      <aside class="card half">
+        <h2>Rezumat</h2>
+        <div class="kv"><b>Teste în așteptare</b><span id="waitingCount">0</span></div>
+        <div class="kv"><b>Teste corectate</b><span id="doneCount">0</span></div>
+        <div class="kv"><b>Acces activ</b><span id="tokenLabel">Confirmat</span></div>
+      </aside>
+      <aside class="card half">
+        <h2>Actualizare listă</h2>
+        <p class="hint">Dacă un candidat tocmai a apăsat Finalizează testul, apasă Reîncarcă lista.</p>
+        <div class="actions"><button id="refreshBtn" type="button">Reîncarcă lista</button></div>
+      </aside>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="waiting">Teste în așteptare</button>
+      <button class="tab" data-tab="corrected">Teste Corectate</button>
+    </div>
+
+    <section class="card" id="waitingPanel">
+      <h2>Teste în așteptare</h2>
+      <div id="waitingList" class="list"></div>
+    </section>
+
+    <section class="card hidden" id="correctedPanel">
+      <h2>Teste Corectate</h2>
+      <div id="correctedList" class="list"></div>
+    </section>
+  </div>
+
+  <script src="assets/portal.js"></script>
+  <script>
+    const token = ensureAccess();
+    if(token){
+      const waitingList = document.getElementById('waitingList');
+      const correctedList = document.getElementById('correctedList');
+
+      function allTests(){ return readStore(TESTS_KEY); }
+      function saveTests(tests){ writeStore(TESTS_KEY, tests); }
+      function render(){
+        const tests = allTests();
+        const waiting = tests.filter(t => t.status !== 'corrected');
+        const done = tests.filter(t => t.status === 'corrected');
+        document.getElementById('waitingCount').textContent = waiting.length;
+        document.getElementById('doneCount').textContent = done.length;
+        waitingList.innerHTML = waiting.length ? waiting.map(renderWaiting).join('') : '<div class="note">Nu există teste în așteptare.</div>';
+        correctedList.innerHTML = done.length ? done.map(renderDone).join('') : '<div class="note">Nu există teste corectate încă.</div>';
+        bindActions();
+      }
+      function renderWaiting(item){
+        return `<article class="item">
+          <div class="item-head">
+            <div>
+              <span class="badge waiting">În așteptare</span>
+              <h3>${typeLabel(item.type)}${item.candidateName ? ' — ' + escapeHtml(item.candidateName) : ''}</h3>
+              <p>Trimis la: ${fmtDate(item.createdAt)}</p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="${evaluatorUrl(item)}">Corectează</a>
+              <button class="danger" data-delete="${item.id}">Șterge</button>
+            </div>
+          </div>
+        </article>`;
+      }
+      function renderDone(item){
+        const ev = item.evaluation || {};
+        return `<article class="item">
+          <div class="item-head">
+            <div>
+              <span class="badge done">Corectat</span>
+              <h3>${typeLabel(item.type)}${item.candidateName ? ' — ' + escapeHtml(item.candidateName) : ''}</h3>
+              <p>Corectat la: ${fmtDate(item.completedAt)}</p>
+            </div>
+            <div class="actions">
+              <a class="btn secondary" href="${evaluatorUrl(item)}">Accesează corectarea</a>
+              <button class="danger" data-delete="${item.id}">Șterge</button>
+            </div>
+          </div>
+          <div class="kv"><b>Scor final</b><span>${escapeHtml(ev.total || '-')}</span></div>
+          <div class="kv"><b>Tester Discord</b><span>${escapeHtml(ev.testerDiscord || '-')}</span></div>
+          <div class="kv"><b>Dovadă YouTube</b><span>${ev.testerProofLink ? `<a href="${escapeHtml(ev.testerProofLink)}" target="_blank" rel="noopener">${escapeHtml(ev.testerProofLink)}</a>` : '-'}</span></div>
+          <details><summary>Conținut corectare salvat</summary><pre>${escapeHtml(JSON.stringify(ev, null, 2))}</pre></details>
+        </article>`;
+      }
+      function bindActions(){
+        document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => {
+          if(confirm('Ștergi testul din listă?')){
+            saveTests(allTests().filter(t => t.id !== btn.dataset.delete)); render();
+          }
+        }));
+      }
+      document.getElementById('refreshBtn').addEventListener('click', render);
+      document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const active = tab.dataset.tab;
+        document.getElementById('waitingPanel').classList.toggle('hidden', active !== 'waiting');
+        document.getElementById('correctedPanel').classList.toggle('hidden', active !== 'corrected');
+      }));
+      window.addEventListener('storage', (e) => { if(e.key === TESTS_KEY) render(); });
+      render();
+    }
+  </script>
+</body>
+</html>

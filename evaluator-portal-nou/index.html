@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acces Evaluator - Portal Teste</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Acces evaluator</p>
+      <h1>Introdu email-ul tău</h1>
+      <p>După trimitere, cererea apare în pagina de administrare pentru <b>exemplu@gmail.com</b>, unde poate fi confirmată sau respinsă.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cerere acces</h2>
+      <label for="emailInput">Email</label>
+      <input id="emailInput" type="email" placeholder="nume@exemplu.com" autocomplete="email" />
+      <div class="actions">
+        <button id="sendRequestBtn">Trimite cerere</button>
+      </div>
+      <div id="requestStatus" class="note hidden"></div>
+    </section>
+
+    <p class="footer">Portal nou doar pentru evaluator: PD, DIICOT și Penitenciar.</p>
+  </div>
+  <script src="assets/portal.js"></script>
+  <script>
+    const emailInput = document.getElementById('emailInput');
+    const statusBox = document.getElementById('requestStatus');
+    document.getElementById('sendRequestBtn').addEventListener('click', () => {
+      const email = emailInput.value.trim().toLowerCase();
+      if(!email || !email.includes('@')){
+        statusBox.className = 'note danger';
+        statusBox.textContent = 'Introdu un email valid.';
+        statusBox.classList.remove('hidden');
+        return;
+      }
+      const requests = readStore(REQUESTS_KEY);
+      const existing = requests.find(r => r.email === email && r.status === 'pending');
+      if(existing){
+        statusBox.className = 'note warning';
+        statusBox.innerHTML = `Ai deja o cerere în așteptare pentru <b>${escapeHtml(email)}</b>. Așteaptă confirmarea adminului.`;
+        statusBox.classList.remove('hidden');
+        return;
+      }
+      const req = { id: uid('request'), email, status:'pending', createdAt:new Date().toISOString(), adminEmail: ADMIN_EMAIL };
+      requests.unshift(req);
+      writeStore(REQUESTS_KEY, requests);
+      statusBox.className = 'note success';
+      statusBox.innerHTML = `Cererea a fost trimisă către <b>${ADMIN_EMAIL}</b>. Așteaptă confirmarea adminului.`;
+      statusBox.classList.remove('hidden');
+      emailInput.value = '';
+    });
+  </script>
+</body>
+</html>

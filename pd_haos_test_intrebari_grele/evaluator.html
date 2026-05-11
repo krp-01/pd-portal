@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluator PD - HAOS România</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="badge">Pagina evaluatorului</span>
+  <h1>Evaluator pentru Test PD — HAOS România</h1>
+  <p class="subtitle">Deschide linkul primit de la candidat sau lipește codul de rezervă. Scorul final este sus și se actualizează automat după punctajele introduse de evaluator.</p>
+  <div class="toolbar">
+    <button type="button" onclick="loadFromHash()">Reîncarcă din link</button>
+    <button type="button" class="secondary" onclick="toggleRaw()">Arată / ascunde date brute</button>
+    <button type="button" class="success" onclick="saveEvaluation()">Salvează evaluarea local</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#import">Import</a>
+  <a href="#summary">Date candidat</a>
+  <a href="#scoreTop">Scor final</a>
+  <a href="#score-ooc">DATE OOC</a>
+  <a href="#score-ic">DATE IC</a>
+  <a href="#score-psiho">Comportament</a>
+  <a href="#score-regulament">Regulament</a>
+  <a href="#score-situatii">Situații PD</a>
+  <a href="#score-descifrare">Descifrare</a>
+  <a href="#score-trimitere">Trimitere</a>
+</nav>
+
+<main>
+  <section id="import">
+    <div class="section-title"><div><h2>Încarcă răspunsurile candidatului</h2><p class="hint">Dacă pagina nu a preluat automat datele, lipește aici linkul de evaluator sau codul după #r=.</p></div></div>
+    <textarea id="manualPayload" class="copy-area" placeholder="Lipește aici linkul de evaluator sau codul după #r=..."></textarea>
+    <div class="toolbar">
+      <button type="button" onclick="loadManual()">Importă manual</button>
+    </div>
+    <div id="loadStatus" class="note warning">Nu a fost încă încărcat niciun test.</div>
+    <pre id="rawBox" class="result-box hidden"></pre>
+  </section>
+
+  <section id="summary">
+    <div class="section-title"><div><h2>Date candidat</h2><p class="hint">Datele principale preluate din formular.</p></div></div>
+    <div id="summaryBox" class="result-box">Nu există date încărcate.</div>
+  </section>
+
+  <section id="scoreTop">
+    <div class="section-title"><div><h2>Scor final</h2><p class="hint">Se actualizează automat în funcție de punctajele acordate la întrebări.</p></div></div>
+    <div class="result-box">
+      <div class="kv"><b>Scor final</b><span><strong id="topTotalScore">0</strong> / <span id="topMaxScore">100</span></span></div>
+      <div class="kv"><b>Procent</b><span id="topPercent">0%</span></div>
+      <div class="kv"><b>Secțiuni punctate</b><span id="topBreakdown">Nicio secțiune punctată încă.</span></div>
+    </div>
+  </section>
+
+  <div id="scoringArea">
+    <section>
+      <div class="section-title"><div><h2>Răspunsurile candidatului</h2><p class="hint">După încărcarea unui test, aici apar toate cerințele în aceeași ordine ca în pagina candidatului, cu punctaj maxim și barem.</p></div></div>
+      <div class="result-box">Nu există date încărcate.</div>
+    </section>
+  </div>
+</main>
+
+<footer>Pagina evaluatorului trebuie păstrată doar pentru conducerea PD / testeri.</footer>
+<script src="common.js"></script>
+<script src="evaluator.js"></script>
+</body>
+</html>
